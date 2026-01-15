@@ -1,0 +1,1308 @@
+<!DOCTYPE html> 
+<html lang="vi"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Trắc Nghiệm Triết Học Mác - Lênin</title> 
+    <style> 
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-color: #f0f2f5; 
+            color: #333; 
+        } 
+        .quiz-container { 
+            background: white; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            overflow: hidden; 
+        } 
+        .question { 
+            padding: 20px; 
+            border-bottom: 1px solid #eee; 
+            background-color: #f9f9f9; 
+        } 
+        .question h2 { 
+            margin-top: 0; 
+            color: #333; 
+            font-size: 1.2em; 
+        } 
+        .options { 
+            margin-top: 10px; 
+        } 
+        .options label { 
+            display: block; 
+            margin-bottom: 8px; 
+            padding: 10px 15px; 
+            background-color: #fff; 
+            border: 2px solid #ddd; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+        } 
+        .options label:hover { 
+            border-color: #007bff; 
+            background-color: #e3f2fd; 
+        } 
+        .options label.selected { 
+            border-color: #28a745; 
+            background-color: #d4edda; 
+            color: #155724; 
+        } 
+        .options label.correct { 
+            border-color: #28a745; 
+            background-color: #d4edda; 
+            color: #155724; 
+        } 
+        .options label.incorrect { 
+            border-color: #dc3545; 
+            background-color: #f8d7da; 
+            color: #721c24; 
+        } 
+        .feedback { 
+            margin-top: 15px; 
+            padding: 10px; 
+            border-radius: 5px; 
+            background-color: #e3f2fd; 
+            border-left: 5px solid #007bff; 
+        } 
+        .feedback.correct { 
+            background-color: #d4edda; 
+            border-left-color: #28a745; 
+            color: #155724; 
+        } 
+        .feedback.incorrect { 
+            background-color: #f8d7da; 
+            border-left-color: #dc3545; 
+            color: #721c24; 
+        } 
+        .feedback p { 
+            margin: 0; 
+            font-size: 0.9em; 
+        } 
+        .progress { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 10px 20px; 
+            background-color: #f8f9fa; 
+            border-top: 1px solid #eee; 
+        } 
+        .progress span { 
+            font-size: 0.8em; 
+            color: #666; 
+        } 
+        .btn { 
+            display: inline-block; 
+            padding: 10px 20px; 
+            margin-top: 10px; 
+            background-color: #007bff; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            transition: background-color 0.3s ease; 
+        } 
+        .btn:hover { 
+            background-color: #0056b3; 
+        } 
+        .btn:disabled { 
+            background-color: #ccc; 
+            cursor: not-allowed; 
+        } 
+        .result { 
+            text-align: center; 
+            padding: 20px; 
+            background-color: #f0f2f5; 
+            border-radius: 10px; 
+            margin-top: 20px; 
+        } 
+        .result h2 { 
+            color: #28a745; 
+            margin-bottom: 10px; 
+        } 
+        .result p { 
+            font-size: 1.2em; 
+            margin-bottom: 10px; 
+        } 
+        .result .score { 
+            font-size: 2em; 
+            font-weight: bold; 
+            color: #007bff; 
+        } 
+        .restart { 
+            margin-top: 20px; 
+        } 
+    </style> 
+</head> 
+<body> 
+    <div class="quiz-container"> 
+        <div class="question" id="question-1"> 
+            <h2>1. Triết học ra đời vào thời gian nào?</h2> 
+            <div class="options"> 
+                <label for="a1"> 
+                    <input type="radio" name="q1" id="a1" value="a"> a. Thế kỷ thứ VII - VI Trước Công nguyên 
+                </label> 
+                <label for="b1"> 
+                    <input type="radio" name="q1" id="b1" value="b"> b. Thế kỷ thứ III- Sau Công nguyên 
+                </label> 
+                <label for="c1"> 
+                    <input type="radio" name="q1" id="c1" value="c"> c. Vào những năm 40 của thế kỷ XIX 
+                </label> 
+                <label for="d1"> 
+                    <input type="radio" name="q1" id="d1" value="d"> d. Thế kỷ thứ VII- VI sau Công nguyên 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-1"></div> 
+            <button class="btn" onclick="checkAnswer(1)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-2" style="display: none;"> 
+            <h2>2. Triết học ra đời sớm nhất ở đâu?</h2> 
+            <div class="options"> 
+                <label for="a2"> 
+                    <input type="radio" name="q2" id="a2" value="a"> a. Trung Quốc, Án Độ, Nga 
+                </label> 
+                <label for="b2"> 
+                    <input type="radio" name="q2" id="b2" value="b"> b. Án Độ, Trung Quốc, Hy Lạp - La Mã 
+                </label> 
+                <label for="c2"> 
+                    <input type="radio" name="q2" id="c2" value="c"> c. Hy Lạp - La Mã, Ấn Độ, Nga 
+                </label> 
+                <label for="d2"> 
+                    <input type="radio" name="q2" id="d2" value="d"> d. Trung Quốc, Hy Lạp, Ai Cập 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-2"></div> 
+            <button class="btn" onclick="checkAnswer(2)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-3" style="display: none;"> 
+            <h2>3. Chọn đáp án đúng nhất về khái niệm triết học?</h2> 
+            <div class="options"> 
+                <label for="a3"> 
+                    <input type="radio" name="q3" id="a3" value="a"> a. Là tri thức về giới tự nhiên 
+                </label> 
+                <label for="b3"> 
+                    <input type="radio" name="q3" id="b3" value="b"> b. Là tri thức về xã hội 
+                </label> 
+                <label for="c3"> 
+                    <input type="radio" name="q3" id="c3" value="c"> c. Là tri thức về tư duy con người 
+                </label> 
+                <label for="d3"> 
+                    <input type="radio" name="q3" id="d3" value="d"> d. Là hệ thống tri thức lý luận chung nhất của con người về thê giới và vị trí của con người trong thế giới ấy 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-3"></div> 
+            <button class="btn" onclick="checkAnswer(3)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-4" style="display: none;"> 
+            <h2>4. Chọn đáp án đúng nhất, triết học ra đời trong điều kiện nào?</h2> 
+            <div class="options"> 
+                <label for="a4"> 
+                    <input type="radio" name="q4" id="a4" value="a"> a. Xã hội chưa có sự phân chia giai cấp 
+                </label> 
+                <label for="b4"> 
+                    <input type="radio" name="q4" id="b4" value="b"> b. Nhận thức của con người mới đạt ở trình độ cảm tính 
+                </label> 
+                <label for="c4"> 
+                    <input type="radio" name="q4" id="c4" value="c"> c. Xã hội chưa có sự phân công lao động 
+                </label> 
+                <label for="d4"> 
+                    <input type="radio" name="q4" id="d4" value="d"> d. Khi tư duy của con người đạt trình độ trừu tượng, khái quát hóa cao và xuất hiện tầng lớp lao động trí óc có khả năng hệ thống tri thức của con người 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-4"></div> 
+            <button class="btn" onclick="checkAnswer(4)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-5" style="display: none;"> 
+            <h2>5. “Triết học tự nhiên” là thuật ngữ dùng để chỉ đặc trưng của triết học ở thời kỳ nào?</h2> 
+            <div class="options"> 
+                <label for="a5"> 
+                    <input type="radio" name="q5" id="a5" value="a"> a. Thời kỳ Cô đại 
+                </label> 
+                <label for="b5"> 
+                    <input type="radio" name="q5" id="b5" value="b"> b. Thời kỳ Trung cỗ 
+                </label> 
+                <label for="c5"> 
+                    <input type="radio" name="q5" id="c5" value="c"> c. Thời kỳ Phục hưng 
+                </label> 
+                <label for="d5"> 
+                    <input type="radio" name="q5" id="d5" value="d"> d. Triết học Mác — Lênin vào nửa cuối thế kỷ XIX đầu thế kỷ XX 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-5"></div> 
+            <button class="btn" onclick="checkAnswer(5)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-6" style="display: none;"> 
+            <h2>6. “Triết học Kinh viện” là thuật ngữ dùng để chỉ đặc điểm của triết học ở thời kỳ nào?</h2> 
+            <div class="options"> 
+                <label for="a6"> 
+                    <input type="radio" name="q6" id="a6" value="a"> a. Thời kỳ Cổ đại 
+                </label> 
+                <label for="b6"> 
+                    <input type="radio" name="q6" id="b6" value="b"> b. Thời kỳ Trung cỗ 
+                </label> 
+                <label for="c6"> 
+                    <input type="radio" name="q6" id="c6" value="c"> c. Thời kỳ Phục hưng 
+                </label> 
+                <label for="d6"> 
+                    <input type="radio" name="q6" id="d6" value="d"> d. Triết học Mác — Lênin vào nửa cuối thế kỷ XIX, đầu thế kỷ XX 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-6"></div> 
+            <button class="btn" onclick="checkAnswer(6)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-7" style="display: none;"> 
+            <h2>7. Đâu là học thuyết triết học cuối cùng thể hiện tham vọng của triết học muốn đóng vai trò là “khoa học của mọi khoa học”?</h2> 
+            <div class="options"> 
+                <label for="a7"> 
+                    <input type="radio" name="q7" id="a7" value="a"> a. Triết học của Platon 
+                </label> 
+                <label for="b7"> 
+                    <input type="radio" name="q7" id="b7" value="b"> b. Triết học Heghel 
+                </label> 
+                <label for="c7"> 
+                    <input type="radio" name="q7" id="c7" value="c"> c. Triết học thời Trung cỗ 
+                </label> 
+                <label for="d7"> 
+                    <input type="radio" name="q7" id="d7" value="d"> d. Triết học của V.I.Lênin 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-7"></div> 
+            <button class="btn" onclick="checkAnswer(7)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-8" style="display: none;"> 
+            <h2>8. Mặt thứ hai trong “Vấn đề cơ bản của triết học” là gì?</h2> 
+            <div class="options"> 
+                <label for="a8"> 
+                    <input type="radio" name="q8" id="a8" value="a"> a. Con người có khả năng nhận thức được thế giới không? 
+                </label> 
+                <label for="b8"> 
+                    <input type="radio" name="q8" id="b8" value="b"> b. Nguồn gốc của thế giới là vật chất hay ý thức 
+                </label> 
+                <label for="c8"> 
+                    <input type="radio" name="q8" id="c8" value="c"> c. Vai trò của vật chất đối với ý thức như thế nào 
+                </label> 
+                <label for="d8"> 
+                    <input type="radio" name="q8" id="d8" value="d"> d. Ý thức có vai trò như thế nào đối với vật chất 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-8"></div> 
+            <button class="btn" onclick="checkAnswer(8)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-9" style="display: none;"> 
+            <h2>9. “Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa tư duy và tồn tại” là câu nói của nhà triết học nào?</h2> 
+            <div class="options"> 
+                <label for="a9"> 
+                    <input type="radio" name="q9" id="a9" value="a"> a. C.Mác 
+                </label> 
+                <label for="b9"> 
+                    <input type="radio" name="q9" id="b9" value="b"> b. Ph.Ăngghen 
+                </label> 
+                <label for="c9"> 
+                    <input type="radio" name="q9" id="c9" value="c"> c. V.I.Lênin 
+                </label> 
+                <label for="d9"> 
+                    <input type="radio" name="q9" id="d9" value="d"> d. Hêghel 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-9"></div> 
+            <button class="btn" onclick="checkAnswer(9)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-10" style="display: none;"> 
+            <h2>10. Trường phái triết học nào phủ nhận sự tồn tại của thế giới vật chất?</h2> 
+            <div class="options"> 
+                <label for="a10"> 
+                    <input type="radio" name="q10" id="a10" value="a"> a. Chủ nghĩa duy vật biện chứng HP 
+                </label> 
+                <label for="b10"> 
+                    <input type="radio" name="q10" id="b10" value="b"> b. Chủ nghĩa duy vật siêu hình 
+                </label> 
+                <label for="c10"> 
+                    <input type="radio" name="q10" id="c10" value="c"> c. Chủ nghĩa duy tâm 
+                </label> 
+                <label for="d10"> 
+                    <input type="radio" name="q10" id="d10" value="d"> d. chủ nghĩa duy vật thời Cổ đại 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-10"></div> 
+            <button class="btn" onclick="checkAnswer(10)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-11" style="display: none;"> 
+            <h2>11. Thừa nhận con người có khả năng nhận thức được thế giới là nội dung của học thuyết nào?</h2> 
+            <div class="options"> 
+                <label for="a11"> 
+                    <input type="radio" name="q11" id="a11" value="a"> a. Bất khả tri luận 
+                </label> 
+                <label for="b11"> 
+                    <input type="radio" name="q11" id="b11" value="b"> b. Khả trị luận 
+                </label> 
+                <label for="c11"> 
+                    <input type="radio" name="q11" id="c11" value="c"> c. Hoài nghi luận và bất khả tri luận 
+                </label> 
+                <label for="d11"> 
+                    <input type="radio" name="q11" id="d11" value="d"> d. Tất cả các đáp án 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-11"></div> 
+            <button class="btn" onclick="checkAnswer(11)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-12" style="display: none;"> 
+            <h2>12. Con người không có khả năng nhận thức được thế giới là nội dung của học thuyết nào?</h2> 
+            <div class="options"> 
+                <label for="a12"> 
+                    <input type="radio" name="q12" id="a12" value="a"> a. Khả tri luận 
+                </label> 
+                <label for="b12"> 
+                    <input type="radio" name="q12" id="b12" value="b"> b. Hoài nghi luận 
+                </label> 
+                <label for="c12"> 
+                    <input type="radio" name="q12" id="c12" value="c"> c. Bất khả tri luận 
+                </label> 
+                <label for="d12"> 
+                    <input type="radio" name="q12" id="d12" value="d"> d. Khả trị và hoài nghi luận 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-12"></div> 
+            <button class="btn" onclick="checkAnswer(12)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-13" style="display: none;"> 
+            <h2>13. Nâng hoài nghi lên thành nguyên tắc trong việc xem xét tri thức đã đạt được và cho rằng con người không thể đạt đến chân lý khách quan là nội dung của học thuyết nào?</h2> 
+            <div class="options"> 
+                <label for="a13"> 
+                    <input type="radio" name="q13" id="a13" value="a"> a. Khả tri luận 
+                </label> 
+                <label for="b13"> 
+                    <input type="radio" name="q13" id="b13" value="b"> b. Hoài nghi luận 
+                </label> 
+                <label for="c13"> 
+                    <input type="radio" name="q13" id="c13" value="c"> c. Bất khả tri luận 
+                </label> 
+                <label for="d13"> 
+                    <input type="radio" name="q13" id="d13" value="d"> d. Thuyết không thể biết 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-13"></div> 
+            <button class="btn" onclick="checkAnswer(13)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-14" style="display: none;"> 
+            <h2>14. Phủ nhận sự tồn tại khách quan của hiện thực và coi cảm giác là tồn tại duy nhất thuộc nội dung của trường phái triết học nào?</h2> 
+            <div class="options"> 
+                <label for="a14"> 
+                    <input type="radio" name="q14" id="a14" value="a"> a. Chủ nghĩa duy tâm chủ quan 
+                </label> 
+                <label for="b14"> 
+                    <input type="radio" name="q14" id="b14" value="b"> b. Chủ nghĩa duy tâm khách quan 
+                </label> 
+                <label for="c14"> 
+                    <input type="radio" name="q14" id="c14" value="c"> c. Chủ nghĩa duy vật siêu hình 
+                </label> 
+                <label for="d14"> 
+                    <input type="radio" name="q14" id="d14" value="d"> d. Chủ nghĩa duy vật biện chứng 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-14"></div> 
+            <button class="btn" onclick="checkAnswer(14)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-15" style="display: none;"> 
+            <h2>15. Tìm câu trả lời đúng nhất, mặt tích cực nhất của quan niệm về vật chất thời Cổ đại?</h2> 
+            <div class="options"> 
+                <label for="a15"> 
+                    <input type="radio" name="q15" id="a15" value="a"> a. Đồng nhất vật chất với vật thể 
+                </label> 
+                <label for="b15"> 
+                    <input type="radio" name="q15" id="b15" value="b"> b. Làm nền tảng cho quan niệm duy tâm phát triển 
+                </label> 
+                <label for="c15"> 
+                    <input type="radio" name="q15" id="c15" value="c"> c. Kìm hãm sự phát triển tư tưởng khoa học về thế giới 
+                </label> 
+                <label for="d15"> 
+                    <input type="radio" name="q15" id="d15" value="d"> d. Chống quan niệm duy tâm tôn giáo và thúc đẩy sự phát triển tư tưởng khoa học về thế giới 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-15"></div> 
+            <button class="btn" onclick="checkAnswer(15)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-16" style="display: none;"> 
+            <h2>16. Thừa nhận tính thứ nhất của ý thức và coi đó là thứ tỉnh thần khách quan có trước, tồn tại độc lập với con người là nội dung của trường phái triết học nào?</h2> 
+            <div class="options"> 
+                <label for="a16"> 
+                    <input type="radio" name="q16" id="a16" value="a"> a. Chủ nghĩa duy tâm chủ quan 
+                </label> 
+                <label for="b16"> 
+                    <input type="radio" name="q16" id="b16" value="b"> b. Chủ nghĩa duy tâm khách quan 
+                </label> 
+                <label for="c16"> 
+                    <input type="radio" name="q16" id="c16" value="c"> c. Chủ nghĩa duy vật siêu hình 
+                </label> 
+                <label for="d16"> 
+                    <input type="radio" name="q16" id="d16" value="d"> d. Chủ nghĩa duy vật biện chứng 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-16"></div> 
+            <button class="btn" onclick="checkAnswer(16)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-17" style="display: none;"> 
+            <h2>17. Trường phái triết học nào mang nặng tính trực quan, chất phác?</h2> 
+            <div class="options"> 
+                <label for="a17"> 
+                    <input type="radio" name="q17" id="a17" value="a"> a. Chủ nghĩa duy vật thời Cô đại 
+                </label> 
+                <label for="b17"> 
+                    <input type="radio" name="q17" id="b17" value="b"> b. Chủ nghĩa duy vật siêu hình thế kỷ XVII, XVII 
+                </label> 
+                <label for="c17"> 
+                    <input type="radio" name="q17" id="c17" value="c"> c. Chủ nghĩa duy vật biện chứng 
+                </label> 
+                <label for="d17"> 
+                    <input type="radio" name="q17" id="d17" value="d"> d. Chủ nghĩa duy tâm khách quan 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-17"></div> 
+            <button class="btn" onclick="checkAnswer(17)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-18" style="display: none;"> 
+            <h2>18. Đồng nhất vật chất với một số dạng cụ thể của vật chất là đặc điểm của học thuyết nào?</h2> 
+            <div class="options"> 
+                <label for="a18"> 
+                    <input type="radio" name="q18" id="a18" value="a"> a. Chủ nghĩa duy vật thời Cô đại 
+                </label> 
+                <label for="b18"> 
+                    <input type="radio" name="q18" id="b18" value="b"> b. Chủ nghĩa duy vật siêu hình thế kỷ XVII, XVIH 
+                </label> 
+                <label for="c18"> 
+                    <input type="radio" name="q18" id="c18" value="c"> c. Chủ nghĩa duy vật của triết học Cô điển Đức 
+                </label> 
+                <label for="d18"> 
+                    <input type="radio" name="q18" id="d18" value="d"> d. Chủ nghĩa duy vật biện chứng 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-18"></div> 
+            <button class="btn" onclick="checkAnswer(18)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-19" style="display: none;"> 
+            <h2>19. Trường phái triết học nào đồng nhất vật chất với khối lượng?</h2> 
+            <div class="options"> 
+                <label for="a19"> 
+                    <input type="radio" name="q19" id="a19" value="a"> a. Chủ nghĩa duy tâm chủ quan 
+                </label> 
+                <label for="b19"> 
+                    <input type="radio" name="q19" id="b19" value="b"> b. Chủ nghĩa duy vật siêu hình 
+                </label> 
+                <label for="c19"> 
+                    <input type="radio" name="q19" id="c19" value="c"> c. Chủ nghĩa duy vật biện chứng 
+                </label> 
+                <label for="d19"> 
+                    <input type="radio" name="q19" id="d19" value="d"> d. Chủ nghĩa duy tâm khách quan 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-19"></div> 
+            <button class="btn" onclick="checkAnswer(19)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-20" style="display: none;"> 
+            <h2>20. Phương pháp siêu hình có đặc điểm như thế nào?</h2> 
+            <div class="options"> 
+                <label for="a20"> 
+                    <input type="radio" name="q20" id="a20" value="a"> a. Nhận thức đối tượng ở trạng thái vận động 
+                </label> 
+                <label for="b20"> 
+                    <input type="radio" name="q20" id="b20" value="b"> b. Nhận thức đối tượng ở trạng thái phát triển 
+                </label> 
+                <label for="c20"> 
+                    <input type="radio" name="q20" id="c20" value="c"> c. Nhận thức đối tượng trong các mối liên hệ phổ biến 
+                </label> 
+                <label for="d20"> 
+                    <input type="radio" name="q20" id="d20" value="d"> d. Nhận thức đối tượng ở trạng thái cô lập, tĩnh tại 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-20"></div> 
+            <button class="btn" onclick="checkAnswer(20)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-21" style="display: none;"> 
+            <h2>21. Phương pháp tư duy nào chi phối nhận thức của con người ở thế kỷ XVII - XVIII?</h2> 
+            <div class="options"> 
+                <label for="a21"> 
+                    <input type="radio" name="q21" id="a21" value="a"> a. Phép biện chứng duy tâm 
+                </label> 
+                <label for="b21"> 
+                    <input type="radio" name="q21" id="b21" value="b"> b. Phép biện chứng duy vật 
+                </label> 
+                <label for="c21"> 
+                    <input type="radio" name="q21" id="c21" value="c"> c. Phương pháp siêu hình máy móc 
+                </label> 
+                <label for="d21"> 
+                    <input type="radio" name="q21" id="d21" value="d"> d. Phép biện chứng duy vật; phép siêu hình máy móc 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-21"></div> 
+            <button class="btn" onclick="checkAnswer(21)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-22" style="display: none;"> 
+            <h2>22. Chỉ ra đặc điểm của phương pháp biện chứng?</h2> 
+            <div class="options"> 
+                <label for="a22"> 
+                    <input type="radio" name="q22" id="a22" value="a"> a. Nhận thức đối tượng ở trạng thái cô lập 
+                </label> 
+                <label for="b22"> 
+                    <input type="radio" name="q22" id="b22" value="b"> b. Nhận thức đối tượng trong các mối liên hệ phổ biến, ràng buộc, quy định và ảnh hưởng lẫn nhau 
+                </label> 
+                <label for="c22"> 
+                    <input type="radio" name="q22" id="c22" value="c"> c. Tách rời đối tượng ra khỏi các mối quan hệ 
+                </label> 
+                <label for="d22"> 
+                    <input type="radio" name="q22" id="d22" value="d"> d. Nhận thức đối tượng ở trạng thái tĩnh 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-22"></div> 
+            <button class="btn" onclick="checkAnswer(22)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-23" style="display: none;"> 
+            <h2>23. Phương pháp biện chứng có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a23"> 
+                    <input type="radio" name="q23" id="a23" value="a"> a. Chỉ nhìn thấy cây mà không nhìn thấy rừng 
+                </label> 
+                <label for="b23"> 
+                    <input type="radio" name="q23" id="b23" value="b"> b. Không những nhìn thấy cây mà còn nhìn thấy cả rừng 
+                </label> 
+                <label for="c23"> 
+                    <input type="radio" name="q23" id="c23" value="c"> c. Nguyên nhân của sự biến đổi nằm bên ngoài sự vật, hiện tượng 
+                </label> 
+                <label for="d23"> 
+                    <input type="radio" name="q23" id="d23" value="d"> d. Nhận thức đối tượng ở trạng thái tách rời 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-23"></div> 
+            <button class="btn" onclick="checkAnswer(23)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-24" style="display: none;"> 
+            <h2>24. Lịch sử phép biện chứng tuần tự trải qua những hình thức nào?</h2> 
+            <div class="options"> 
+                <label for="a24"> 
+                    <input type="radio" name="q24" id="a24" value="a"> a. Phép biện chứng tự phát, phép biện chứng duy tâm, phép biện chứng duy vật 
+                </label> 
+                <label for="b24"> 
+                    <input type="radio" name="q24" id="b24" value="b"> b. Phép biện chứng tự phát, phép biện chứng duy vật, phép biện chứng duy tâm 
+                </label> 
+                <label for="c24"> 
+                    <input type="radio" name="q24" id="c24" value="c"> c. Phép biện chứng duy tâm, phép biện chứng tự phát, phép biện chứng duy vật 
+                </label> 
+                <label for="d24"> 
+                    <input type="radio" name="q24" id="d24" value="d"> d. Phép biện chứng duy vật, phép biện chứng tự phát, phép biện chứng duy tâm 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-24"></div> 
+            <button class="btn" onclick="checkAnswer(24)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-25" style="display: none;"> 
+            <h2>25. Câu nói: “Các triết gia không mọc lên như nấm từ trái đất; họ là sản phẩm của thời đại của mình, của dân tộc mình, mà dòng sữa tinh tế nhất, quý giá và vô hình được tập trung lại trong những tư tưởng triết học” của ai?</h2> 
+            <div class="options"> 
+                <label for="a25"> 
+                    <input type="radio" name="q25" id="a25" value="a"> a. C.Mác 
+                </label> 
+                <label for="b25"> 
+                    <input type="radio" name="q25" id="b25" value="b"> b. Ph.Ăngghen 
+                </label> 
+                <label for="c25"> 
+                    <input type="radio" name="q25" id="c25" value="c"> c. V.ILênn 
+                </label> 
+                <label for="d25"> 
+                    <input type="radio" name="q25" id="d25" value="d"> d. Ph.Hêghen 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-25"></div> 
+            <button class="btn" onclick="checkAnswer(25)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-26" style="display: none;"> 
+            <h2>26. Quan điểm triết học nào đồng nhất vật chất với một vài dạng cụ thể của vật chất?</h2> 
+            <div class="options"> 
+                <label for="a26"> 
+                    <input type="radio" name="q26" id="a26" value="a"> a. Chủ nghĩa duy tâm 
+                </label> 
+                <label for="b26"> 
+                    <input type="radio" name="q26" id="b26" value="b"> b. Chủ nghĩa duy vật thời cỗ đại 
+                </label> 
+                <label for="c26"> 
+                    <input type="radio" name="q26" id="c26" value="c"> c. Chủ nghĩa duy vật thế kỷ XVII-XVII 
+                </label> 
+                <label for="d26"> 
+                    <input type="radio" name="q26" id="d26" value="d"> d. Chủ nghĩa duy vật biện chứng 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-26"></div> 
+            <button class="btn" onclick="checkAnswer(26)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-27" style="display: none;"> 
+            <h2>27. Quan điểm: “Bản chất thế giới là ý thức” là của trường phái triết học nào?</h2> 
+            <div class="options"> 
+                <label for="a27"> 
+                    <input type="radio" name="q27" id="a27" value="a"> a. Chủ nghĩa duy vật siêu hình 
+                </label> 
+                <label for="b27"> 
+                    <input type="radio" name="q27" id="b27" value="b"> b. Chủ nghĩa duy tâm 
+                </label> 
+                <label for="c27"> 
+                    <input type="radio" name="q27" id="c27" value="c"> c. Nhị nguyên 
+                </label> 
+                <label for="d27"> 
+                    <input type="radio" name="q27" id="d27" value="d"> d. Chủ nghĩa duy vật biện chứng 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-27"></div> 
+            <button class="btn" onclick="checkAnswer(27)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-28" style="display: none;"> 
+            <h2>28. Mặt thứ hai trong “Vấn đề cơ bản của triết học” là gì?</h2> 
+            <div class="options"> 
+                <label for="a28"> 
+                    <input type="radio" name="q28" id="a28" value="a"> a. Con người có khả năng nhận thức được thế giới không? 
+                </label> 
+                <label for="b28"> 
+                    <input type="radio" name="q28" id="b28" value="b"> b. Nguồn gốc của thế giới là vật chất hay ý thức 
+                </label> 
+                <label for="c28"> 
+                    <input type="radio" name="q28" id="c28" value="c"> c. Vai trò của vật chất đối với ý thức như thế nào 
+                </label> 
+                <label for="d28"> 
+                    <input type="radio" name="q28" id="d28" value="d"> d. Ý thức có vai trò như thế nào đối với vật chất 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-28"></div> 
+            <button class="btn" onclick="checkAnswer(28)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-29" style="display: none;"> 
+            <h2>29. Triết học Mác - Lênin do ai sáng lập và phát triển?</h2> 
+            <div class="options"> 
+                <label for="a29"> 
+                    <input type="radio" name="q29" id="a29" value="a"> a. V.I. Lênin sáng lập, C.Mác phát triển 
+                </label> 
+                <label for="b29"> 
+                    <input type="radio" name="q29" id="b29" value="b"> b. C.Mác sáng lập và V.I. Lênin phát triển 
+                </label> 
+                <label for="c29"> 
+                    <input type="radio" name="q29" id="c29" value="c"> c. V.I. Lênin sáng lập và Ph.Ăngghen phát triển 
+                </label> 
+                <label for="d29"> 
+                    <input type="radio" name="q29" id="d29" value="d"> d. C.Mác và Ph.Ăngghen sáng lập, V.I.Lênin phát triển 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-29"></div> 
+            <button class="btn" onclick="checkAnswer(29)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-30" style="display: none;"> 
+            <h2>30. Triết học Mác ra đời vào khoảng thời gian nào?</h2> 
+            <div class="options"> 
+                <label for="a30"> 
+                    <input type="radio" name="q30" id="a30" value="a"> a. Những năm 20 của thế kỷ XX 
+                </label> 
+                <label for="b30"> 
+                    <input type="radio" name="q30" id="b30" value="b"> b. Những năm 20 của thế kỷ XIX 
+                </label> 
+                <label for="c30"> 
+                    <input type="radio" name="q30" id="c30" value="c"> c. Những năm 40 của thế kỷ XIX 
+                </label> 
+                <label for="d30"> 
+                    <input type="radio" name="q30" id="d30" value="d"> d. Những năm 40 của thế kỷ XX 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-30"></div> 
+            <button class="btn" onclick="checkAnswer(30)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-31" style="display: none;"> 
+            <h2>31. Triết học Mác- Lênin ra đời trong điều kiện kinh tế - xã hội nào?</h2> 
+            <div class="options"> 
+                <label for="a31"> 
+                    <input type="radio" name="q31" id="a31" value="a"> a. Phương thức sản xuất tư bản chủ nghĩa đã trở thành phương thức sản xuất thống trị 
+                </label> 
+                <label for="b31"> 
+                    <input type="radio" name="q31" id="b31" value="b"> b. Phương thức sản xuất tư bản chủ nghĩa mới xuất hiện 
+                </label> 
+                <label for="c31"> 
+                    <input type="radio" name="q31" id="c31" value="c"> c. Chủ nghĩa tư bản trở thành chủ nghĩa đế quốc 
+                </label> 
+                <label for="d31"> 
+                    <input type="radio" name="q31" id="d31" value="d"> d. Phương thức sản xuất tư bản chủ nghĩa suy tàn 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-31"></div> 
+            <button class="btn" onclick="checkAnswer(31)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-32" style="display: none;"> 
+            <h2>32. Hãy chỉ ra nguồn gốc lý luận của triết học Mác — Lênin?</h2> 
+            <div class="options"> 
+                <label for="a32"> 
+                    <input type="radio" name="q32" id="a32" value="a"> a. Định luật bảo toàn và chuyển hóa năng lượng 
+                </label> 
+                <label for="b32"> 
+                    <input type="radio" name="q32" id="b32" value="b"> b. Triết học cô điển Đức, kinh tế chính trị cô điển Anh, chủ nghĩa xã hội không tưởng của Pháp 
+                </label> 
+                <label for="c32"> 
+                    <input type="radio" name="q32" id="c32" value="c"> c. Kinh tế chính trị cổ điển Anh, triết học cô điển Đức, học thuyết tiến hóa 
+                </label> 
+                <label for="d32"> 
+                    <input type="radio" name="q32" id="d32" value="d"> d. Định luật bảo toàn và chuyển hóa năng lượng, thuyết tiến hóa, kinh tế chính trị cổ điển Anh 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-32"></div> 
+            <button class="btn" onclick="checkAnswer(32)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-33" style="display: none;"> 
+            <h2>33. Hãy chỉ ra tiền đề khoa học tự nhiên cho sự ra đời của triết học Mác — Lênin?</h2> 
+            <div class="options"> 
+                <label for="a33"> 
+                    <input type="radio" name="q33" id="a33" value="a"> a. Học thuyết tế bào, thuyết tiến hóa, định luật bảo toàn và chuyển hóa năng lượng 
+                </label> 
+                <label for="b33"> 
+                    <input type="radio" name="q33" id="b33" value="b"> b. Học thuyết tế bào, thuyết nguyên tử 
+                </label> 
+                <label for="c33"> 
+                    <input type="radio" name="q33" id="c33" value="c"> c. Định luật bảo toàn và chuyển hóa năng lượng, thuyết nguyên tử 
+                </label> 
+                <label for="d33"> 
+                    <input type="radio" name="q33" id="d33" value="d"> d. Thuyết tiến hóa, thuyết nguyên tử 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-33"></div> 
+            <button class="btn" onclick="checkAnswer(33)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-34" style="display: none;"> 
+            <h2>34. Hãy chỉ ra đặc điểm của triết học Mác - Lênin?</h2> 
+            <div class="options"> 
+                <label for="a34"> 
+                    <input type="radio" name="q34" id="a34" value="a"> a. Là sự thống nhất của thế giới quan duy vật và phương pháp luận siêu hình 
+                </label> 
+                <label for="b34"> 
+                    <input type="radio" name="q34" id="b34" value="b"> b. Là sự thống nhất của thế giới quan duy tâm và phương pháp luận biện chứng 
+                </label> 
+                <label for="c34"> 
+                    <input type="radio" name="q34" id="c34" value="c"> c. Là sự thống nhất của thế giới quan duy vật và phương pháp luận biện chứng 
+                </label> 
+                <label for="d34"> 
+                    <input type="radio" name="q34" id="d34" value="d"> d. Là sự thống nhất của thế giới quan duy tâm và phương pháp luận siêu hình 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-34"></div> 
+            <button class="btn" onclick="checkAnswer(34)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-35" style="display: none;"> 
+            <h2>35. Tìm đáp án đúng nhất về chức năng của triết học Mác- Lênin?</h2> 
+            <div class="options"> 
+                <label for="a35"> 
+                    <input type="radio" name="q35" id="a35" value="a"> a. Cung cấp thế giới quan duy vật và phương pháp luận biện chứng 
+                </label> 
+                <label for="b35"> 
+                    <input type="radio" name="q35" id="b35" value="b"> b. Cung cấp tri thức về tự nhiên cho con người 
+                </label> 
+                <label for="c35"> 
+                    <input type="radio" name="q35" id="c35" value="c"> c. Cung cấp phương pháp tư duy cho con người 
+                </label> 
+                <label for="d35"> 
+                    <input type="radio" name="q35" id="d35" value="d"> d. Cung cấp tri thức về xã hội cho con người 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-35"></div> 
+            <button class="btn" onclick="checkAnswer(35)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-36" style="display: none;"> 
+            <h2>36. Quan hệ giữa quy luật của triết học và quy luật của khoa học chuyên ngành thể hiện mối quan hệ của cặp phạm trù nào?</h2> 
+            <div class="options"> 
+                <label for="a36"> 
+                    <input type="radio" name="q36" id="a36" value="a"> a. Cái chung và cái riêng 
+                </label> 
+                <label for="b36"> 
+                    <input type="radio" name="q36" id="b36" value="b"> b. Nguyên nhân và kết quả 
+                </label> 
+                <label for="c36"> 
+                    <input type="radio" name="q36" id="c36" value="c"> c. Hiện tượng và bản chất 
+                </label> 
+                <label for="d36"> 
+                    <input type="radio" name="q36" id="d36" value="d"> d. Tất nhiên và ngẫu nhiên 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-36"></div> 
+            <button class="btn" onclick="checkAnswer(36)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-37" style="display: none;"> 
+            <h2>37. Điền vào chỗ trống, C.Mác và Ph.Ăngghen viết: “..., trong quá trình thống trị giai cấp chưa đầy một thế kỷ, đã tạo ra những lực lượng sản xuất nhiều hơn và đồ sộ hơn lực lượng sản xuất của tất cả các thế hệ trước kia gộp lại”</h2> 
+            <div class="options"> 
+                <label for="a37"> 
+                    <input type="radio" name="q37" id="a37" value="a"> a. Giai cấp nông dân 
+                </label> 
+                <label for="b37"> 
+                    <input type="radio" name="q37" id="b37" value="b"> b. Giai cấp địa chủ 
+                </label> 
+                <label for="c37"> 
+                    <input type="radio" name="q37" id="c37" value="c"> c. Giai cấp công nhân 
+                </label> 
+                <label for="d37"> 
+                    <input type="radio" name="q37" id="d37" value="d"> d. Giai cấp tư sản 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-37"></div> 
+            <button class="btn" onclick="checkAnswer(37)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-38" style="display: none;"> 
+            <h2>38. Trong lịch sử hình thành và phát triển của triết học Mác - Lênin, giai đoạn (1841-1844) có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a38"> 
+                    <input type="radio" name="q38" id="a38" value="a"> a. Là thời kỳ hình thành tư tưởng triết học với bước quá độ từ chủ nghĩa duy tâm và dân chủ cách mạng sang chủ nghĩa duy vật và chủ nghĩa cộng sản 
+                </label> 
+                <label for="b38"> 
+                    <input type="radio" name="q38" id="b38" value="b"> b. Là thời kỳ đề xuất những nguyên lý triết học 
+                </label> 
+                <label for="c38"> 
+                    <input type="radio" name="q38" id="c38" value="c"> c. Là thời kỳ bổ sung và phát triển toàn diện lý luận triết học 
+                </label> 
+                <label for="d38"> 
+                    <input type="radio" name="q38" id="d38" value="d"> d. Là thời kỳ đề xuất và bổ sung, phát triển toàn diện lý luận triết học 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-38"></div> 
+            <button class="btn" onclick="checkAnswer(38)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-39" style="display: none;"> 
+            <h2>39. Trong lịch sử hình thành và phát triển của triết học Mác - Lênin, giai đoạn (1844-1847) có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a39"> 
+                    <input type="radio" name="q39" id="a39" value="a"> a. Là thời kỳ hình thành tư tưởng triết học 
+                </label> 
+                <label for="b39"> 
+                    <input type="radio" name="q39" id="b39" value="b"> b. Là thời kỳ đề xuất những nguyên lý triết học duy vật biện chứng và duy vật lịch sử 
+                </label> 
+                <label for="c39"> 
+                    <input type="radio" name="q39" id="c39" value="c"> c. Là thời kỳ bổ sung và phát triển toàn diện lý luận triết học 
+                </label> 
+                <label for="d39"> 
+                    <input type="radio" name="q39" id="d39" value="d"> d. Là thời kỳ hình thành tư tưởng với bước quá độ từ chủ nghĩa duy vật sang chủ nghĩa duy tâm 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-39"></div> 
+            <button class="btn" onclick="checkAnswer(39)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-40" style="display: none;"> 
+            <h2>40. Trong lịch sử hình thành và phát triển của triết học Mác- Lênin, giai đoạn (1848- 1895) có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a40"> 
+                    <input type="radio" name="q40" id="a40" value="a"> a. Là thời kỳ đề xuất những nguyên lý triết học 
+                </label> 
+                <label for="b40"> 
+                    <input type="radio" name="q40" id="b40" value="b"> b. Là thời kỳ chuyển từ chủ nghĩa duy vật sang chủ nghĩa duy tâm 
+                </label> 
+                <label for="c40"> 
+                    <input type="radio" name="q40" id="c40" value="c"> c. Là thời kỳ bổ sung và phát triển toàn diện lý luận triết học 
+                </label> 
+                <label for="d40"> 
+                    <input type="radio" name="q40" id="d40" value="d"> d. Là thời kỳ chuyển từ chủ nghĩa duy vật sang chủ nghĩa duy tâm và phát triển toàn diện lý luận triết học 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-40"></div> 
+            <button class="btn" onclick="checkAnswer(40)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-41" style="display: none;"> 
+            <h2>41. Trong lịch sử hình thành, phát triển của triết học Mác - Lênin, thời kỳ nào đánh dấu sự hình thành tư tưởng triết học với bước quá độ từ chủ nghĩa duy tâm và dân chủ cách mạng sang chủ nghĩa duy vật và chủ nghĩa cộng sản?</h2> 
+            <div class="options"> 
+                <label for="a41"> 
+                    <input type="radio" name="q41" id="a41" value="a"> a. Giai đoạn (1841 - 1844) 
+                </label> 
+                <label for="b41"> 
+                    <input type="radio" name="q41" id="b41" value="b"> b. Giai đoạn (1844 - 1847) 
+                </label> 
+                <label for="c41"> 
+                    <input type="radio" name="q41" id="c41" value="c"> c. Giai đoạn (1848 -1895) 
+                </label> 
+                <label for="d41"> 
+                    <input type="radio" name="q41" id="d41" value="d"> d. Giai đoạn (1841 - 1847) 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-41"></div> 
+            <button class="btn" onclick="checkAnswer(41)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-42" style="display: none;"> 
+            <h2>42. Trong lịch sử hình thành và phát triển của triết học Mác - Lênin, thời kỳ nào đánh dấu sự bổ sung, phát triển toàn diện lý luận triết học Mác — Lênin?</h2> 
+            <div class="options"> 
+                <label for="a42"> 
+                    <input type="radio" name="q42" id="a42" value="a"> a. Giai đoạn (1841 - 1844) 
+                </label> 
+                <label for="b42"> 
+                    <input type="radio" name="q42" id="b42" value="b"> b. Giai đoạn (1844 - 1847) 
+                </label> 
+                <label for="c42"> 
+                    <input type="radio" name="q42" id="c42" value="c"> c. Giai đoạn (1848 - 1895) 
+                </label> 
+                <label for="d42"> 
+                    <input type="radio" name="q42" id="d42" value="d"> d. Giai đoạn (1841 - 1847) 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-42"></div> 
+            <button class="btn" onclick="checkAnswer(42)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-43" style="display: none;"> 
+            <h2>43. Trong lịch sử hình thành và phát triển của triết học Mác- Lênin, thời kỳ nào đề xuất những nguyên lý triết học duy vật biện chứng và duy vật lịch sử?</h2> 
+            <div class="options"> 
+                <label for="a43"> 
+                    <input type="radio" name="q43" id="a43" value="a"> a. Giai đoạn (1841 - 1844) 
+                </label> 
+                <label for="b43"> 
+                    <input type="radio" name="q43" id="b43" value="b"> b. Giai đoạn (1844 - 1847) 
+                </label> 
+                <label for="c43"> 
+                    <input type="radio" name="q43" id="c43" value="c"> c. Giai đoạn (1848 - 1895) 
+                </label> 
+                <label for="d43"> 
+                    <input type="radio" name="q43" id="d43" value="d"> d. Giai đoạn những năm đầu thế kỷ XX 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-43"></div> 
+            <button class="btn" onclick="checkAnswer(43)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-44" style="display: none;"> 
+            <h2>44. Trong giai đoạn V.I.Lênin phát triển triết học Mác, thời kỳ 1893 — 1907 có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a44"> 
+                    <input type="radio" name="q44" id="a44" value="a"> a. Thời kỳ V.I.Lênin bảo vệ và phát triển triết học Mác nhằm thành lập đảng Mác — xít ở Nga và chuẩn bị cho cuộc cách mạng dân chủ tư sản lần thứ nhất 
+                </label> 
+                <label for="b44"> 
+                    <input type="radio" name="q44" id="b44" value="b"> b. Thời kỳ V.I.Lênin phát triển toàn diện triết học Mác và lãnh đạo phong trào công nhân Nga 
+                </label> 
+                <label for="c44"> 
+                    <input type="radio" name="q44" id="c44" value="c"> c. Thời kỳ hoàn thiện triết học Mác, gắn liền với việc nghiên cứu các vấn đề xây dựng chủ nghĩa xã hội 
+                </label> 
+                <label for="d44"> 
+                    <input type="radio" name="q44" id="d44" value="d"> d. Thời kỳ tổng kết thành tựu của cách mạng tháng Mười 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-44"></div> 
+            <button class="btn" onclick="checkAnswer(44)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-45" style="display: none;"> 
+            <h2>45. Trong giai đoạn V.I.Lênin phát triển triết học Mác, thời kỳ 1907- 1917 có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a45"> 
+                    <input type="radio" name="q45" id="a45" value="a"> a. Thời kỳ V.I.Lênin bảo vệ và phát triển triết học Mác 
+                </label> 
+                <label for="b45"> 
+                    <input type="radio" name="q45" id="b45" value="b"> b. Thời kỳ phát triển toàn diện triết học Mác và lãnh đạo phong trào công nhân Nga, chuẩn bị cho cách mạng xã hội chủ nghĩa 
+                </label> 
+                <label for="c45"> 
+                    <input type="radio" name="q45" id="c45" value="c"> c. Thời kỳ hoàn thiện triết học Mác, gắn liền với việc nghiên cứu các vấn đề xây dựng chủ nghĩa xã hội 
+                </label> 
+                <label for="d45"> 
+                    <input type="radio" name="q45" id="d45" value="d"> d. Thời kỳ tổng kết thành tựu của cách mạng tháng Mười 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-45"></div> 
+            <button class="btn" onclick="checkAnswer(45)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-46" style="display: none;"> 
+            <h2>46. Trong giai đoạn V.I.Lênin phát triển triết học Mác, thời kỳ 1917- 1924 có đặc điểm gì?</h2> 
+            <div class="options"> 
+                <label for="a46"> 
+                    <input type="radio" name="q46" id="a46" value="a"> a. Thời kỳ V.I.Lênin bảo vệ triết học Mác và chuẩn bị cho cách mạng tháng Mười 
+                </label> 
+                <label for="b46"> 
+                    <input type="radio" name="q46" id="b46" value="b"> b. Thời kỳ phát triển triết học Mác và lãnh đạo Cách mạng tháng Mười 
+                </label> 
+                <label for="c46"> 
+                    <input type="radio" name="q46" id="c46" value="c"> c. Thời kỳ tổng kết kinh nghiệm thực tiễn cách mạng, bổ sung, hoàn thiện triết học Mác, gắn liền với nghiên cứu các vấn đề xây dựng chủ nghĩa xã hội 
+                </label> 
+                <label for="d46"> 
+                    <input type="radio" name="q46" id="d46" value="d"> d. Thời kỳ chuyển từ lập trường chủ nghĩa duy vật sang chủ nghĩa duy tâm 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-46"></div> 
+            <button class="btn" onclick="checkAnswer(46)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-47" style="display: none;"> 
+            <h2>47. Thời kỳ V.I.Lênin bảo vệ và phát triển triết học Mác-Lênin nhằm thành lập đảng Mác — xít ở Nga và chuẩn bị cho cuộc cách mạng dân chủ tư sản lần thứ nhất diễn ra vào thời gian nào?</h2> 
+            <div class="options"> 
+                <label for="a47"> 
+                    <input type="radio" name="q47" id="a47" value="a"> a. Giai đoạn (1893- 1907) 
+                </label> 
+                <label for="b47"> 
+                    <input type="radio" name="q47" id="b47" value="b"> b. Giai đoạn (1907- 1917) 
+                </label> 
+                <label for="c47"> 
+                    <input type="radio" name="q47" id="c47" value="c"> c. Giai đoạn (1917- 1924) 
+                </label> 
+                <label for="d47"> 
+                    <input type="radio" name="q47" id="d47" value="d"> Giai đoạn sau chiến tranh thế giới thứ I 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-47"></div> 
+            <button class="btn" onclick="checkAnswer(47)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="question" id="question-50" style="display: none;"> 
+            <h2>50. Quan hệ giữa quy luật của triết học và quy luật của khoa học chuyên ngành thể hiện mối quan hệ của cặp phạm trù nào?</h2> 
+            <div class="options"> 
+                <label for="a50"> 
+                    <input type="radio" name="q50" id="a50" value="a"> a. Cái chung và cái riêng 
+                </label> 
+                <label for="b50"> 
+                    <input type="radio" name="q50" id="b50" value="b"> b. Nguyên nhân và kết quả 
+                </label> 
+                <label for="c50"> 
+                    <input type="radio" name="q50" id="c50" value="c"> c. Hiện tượng và bản chất 
+                </label> 
+                <label for="d50"> 
+                    <input type="radio" name="q50" id="d50" value="d"> d. Tất nhiên và ngẫu nhiên 
+                </label> 
+            </div> 
+            <div class="feedback" id="feedback-50"></div> 
+            <button class="btn" onclick="checkAnswer(50)">Kiểm tra</button> 
+        </div> 
+ 
+        <div class="result" id="result" style="display: none;"> 
+            <h2>Kết quả</h2> 
+            <p>Số câu đúng: <span class="score" id="score">0</span>/<span id="total">50</span></p> 
+            <p id="message"></p> 
+            <button class="btn restart" onclick="restartQuiz()">Làm lại</button> 
+        </div> 
+ 
+        <div class="progress"> 
+            <span>Trang 1/50</span> 
+            <span id="progress">0%</span> 
+        </div> 
+    </div> 
+ 
+    <script> 
+        // Các đáp án đúng 
+        const correctAnswers = { 
+            1: 'a', 
+            2: 'b', 
+            3: 'd', 
+            4: 'd', 
+            5: 'a', 
+            6: 'b', 
+            7: 'b', 
+            8: 'a', 
+            9: 'b', 
+            10: 'c', 
+            11: 'b', 
+            12: 'c', 
+            13: 'b', 
+            14: 'a', 
+            15: 'd', 
+            16: 'b', 
+            17: 'a', 
+            18: 'a', 
+            19: 'b', 
+            20: 'd', 
+            21: 'c', 
+            22: 'b', 
+            23: 'b', 
+            24: 'a', 
+            25: 'd', 
+            26: 'b', 
+            27: 'b', 
+            28: 'a', 
+            29: 'd', 
+            30: 'c', 
+            31: 'a', 
+            32: 'b', 
+            33: 'a', 
+            34: 'c', 
+            35: 'a', 
+            36: 'a', 
+            37: 'd', 
+            38: 'a', 
+            39: 'b', 
+            40: 'c', 
+            41: 'a', 
+            42: 'c', 
+            43: 'b', 
+            44: 'a', 
+            45: 'b', 
+            46: 'c', 
+            47: 'a', 
+            50: 'a' 
+        }; 
+ 
+        let currentQuestion = 1; 
+        let score = 0; 
+        let totalQuestions = 50; 
+ 
+        function checkAnswer(questionNumber) { 
+            const selectedOption = document.querySelector(`input[name='q${questionNumber}']:checked`); 
+            const feedback = document.getElementById(`feedback-${questionNumber}`); 
+            const questionDiv = document.getElementById(`question-${questionNumber}`); 
+            const nextQuestion = questionNumber + 1; 
+ 
+            if (selectedOption) { 
+                const selectedValue = selectedOption.value; 
+                const isCorrect = selectedValue === correctAnswers[questionNumber]; 
+ 
+                // Highlight selected option 
+                selectedOption.closest('label').classList.add(isCorrect ? 'correct' : 'incorrect'); 
+ 
+                // Show feedback 
+                if (isCorrect) { 
+                    feedback.innerHTML = '<p class="correct">✅ Đúng! Bạn đã chọn đáp án đúng.</p>'; 
+                    score++; 
+                } else { 
+                    feedback.innerHTML = `<p class="incorrect">❌ Sai! Đáp án đúng là: ${correctAnswers[questionNumber].toUpperCase()}. ${getExplanation(questionNumber)}</p>`; 
+                } 
+ 
+                // Move to next question after 2 seconds 
+                setTimeout(() => { 
+                    questionDiv.style.display = 'none'; 
+                    if (nextQuestion <= totalQuestions) { 
+                        document.getElementById(`question-${nextQuestion}`).style.display = 'block'; 
+                        updateProgress(nextQuestion); 
+                    } else { 
+                        showResult(); 
+                    } 
+                }, 2000); 
+            } else { 
+                feedback.innerHTML = '<p class="incorrect">Vui lòng chọn một đáp án trước khi kiểm tra.</p>'; 
+            } 
+        } 
+ 
+        function getExplanation(questionNumber) { 
+            const explanations = { 
+                1: 'Triết học ra đời vào thế kỷ VII-VI trước Công nguyên, khi con người bắt đầu suy ngẫm về bản chất của vũ trụ và cuộc sống.', 
+                2: 'Triết học ra đời sớm nhất ở Ấn Độ, Trung Quốc và Hy Lạp - La Mã, nơi các nhà triết học đầu tiên phát triển hệ thống tư duy trừu tượng.', 
+                3: 'Triết học là hệ thống tri thức lý luận chung nhất của con người về thế giới và vị trí của con người trong thế giới ấy.', 
+                4: 'Triết học ra đời khi tư duy của con người đạt trình độ trừu tượng, khái quát hóa cao và xuất hiện tầng lớp lao động trí óc có khả năng hệ thống tri thức của con người.', 
+                5: '“Triết học tự nhiên” là thuật ngữ dùng để chỉ đặc trưng của triết học ở thời kỳ Cổ đại, tập trung vào việc giải thích các hiện tượng tự nhiên.', 
+                6: '“Triết học Kinh viện” là thuật ngữ dùng để chỉ đặc điểm của triết học ở thời kỳ Trung cổ, chịu ảnh hưởng mạnh mẽ của Kitô giáo.', 
+                7: 'Triết học của Hegel là học thuyết triết học cuối cùng thể hiện tham vọng của triết học muốn đóng vai trò là “khoa học của mọi khoa học”.', 
+                8: 'Mặt thứ hai trong “Vấn đề cơ bản của triết học” là vai trò của vật chất đối với ý thức như thế nào.', 
+                9: '“Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa tư duy và tồn tại” là câu nói của nhà triết học V.I. Lênin.', 
+                10: 'Chủ nghĩa duy tâm phủ nhận sự tồn tại của thế giới vật chất, coi ý thức là yếu tố cơ bản.', 
+                11: 'Khả tri luận thừa nhận con người có khả năng nhận thức được thế giới.', 
+                12: 'Bất khả tri luận cho rằng con người không có khả năng nhận thức được thế giới.', 
+                13: 'Bất khả tri luận nâng hoài nghi lên thành nguyên tắc trong việc xem xét tri thức đã đạt được và cho rằng con người không thể đạt đến chân lý khách quan.', 
+                14: 'Chủ nghĩa duy tâm chủ quan phủ nhận sự tồn tại khách quan của hiện thực và coi cảm giác là tồn tại duy nhất.', 
+                15: 'Mặt tích cực nhất của quan niệm về vật chất thời Cổ đại là chống quan niệm duy tâm tôn giáo và thúc đẩy sự phát triển tư tưởng khoa học về thế giới.', 
+                16: 'Chủ nghĩa duy tâm khách quan thừa nhận tính thứ nhất của ý thức và coi đó là thực chất thần khách quan có trước, tồn tại độc lập với con người.', 
+                17: 'Chủ nghĩa duy vật thời Cổ đại mang nặng tính trực quan, chất phác.', 
+                18: 'Chủ nghĩa duy vật thời Cổ đại đồng nhất vật chất với một số dạng cụ thể của vật chất.', 
+                19: 'Chủ nghĩa duy vật siêu hình đồng nhất vật chất với khối lượng.', 
+                20: 'Phương pháp siêu hình có đặc điểm nhận thức đối tượng ở trạng thái cô lập, tĩnh tại.', 
+                21: 'Phương pháp tư duy chi phối nhận thức của con người ở thế kỷ XVII - XVIII là phương pháp siêu hình máy móc.', 
+                22: 'Phương pháp biện chứng có đặc điểm nhận thức đối tượng trong các mối liên hệ phổ biến, ràng buộc, quy định và ảnh hưởng lẫn nhau.', 
+                23: 'Phương pháp biện chứng có đặc điểm không những nhìn thấy cây mà còn nhìn thấy cả rừng.', 
+                24: 'Lịch sử phép biện chứng tuần tự trải qua những hình thức: phép biện chứng tự phát, phép biện chứng duy tâm, phép biện chứng duy vật.', 
+                25: 'Câu nói: “Các triết gia không mọc lên như nấm từ trái đất; họ là sản phẩm của thời đại của mình, của dân tộc mình, mà dòng sữa tinh tế nhất, quý giá và vô hình được tập trung lại trong những tư tưởng triết học” của Ph.Ăngghen.', 
+                26: 'Chủ nghĩa duy vật thời Cổ đại đồng nhất vật chất với một vài dạng cụ thể của vật chất.', 
+                27: 'Quan điểm: “Bản chất thế giới là ý thức” là của trường phái triết học chủ nghĩa duy tâm.', 
+                28: 'Mặt thứ hai trong “Vấn đề cơ bản của triết học” là vai trò của vật chất đối với ý thức như thế nào.', 
+                29: 'Triết học Mác - Lênin do C.Mác và Ph.Ăngghen sáng lập, V.I.Lênin phát triển.', 
+                30: 'Triết học Mác ra đời vào khoảng thời gian những năm 40 của thế kỷ XIX.', 
+                31: 'Triết học Mác- Lênin ra đời trong điều kiện kinh tế - xã hội phương thức sản xuất tư bản chủ nghĩa đã trở thành phương thức sản xuất thống trị.', 
+                32: 'Nguồn gốc lý luận của triết học Mác — Lênin là triết học cổ điển Đức, kinh tế chính trị cổ điển Anh, chủ nghĩa xã hội không tưởng của Pháp.', 
+                33: 'Tiền đề khoa học tự nhiên cho sự ra đời của triết học Mác — Lênin là học thuyết tế bào, thuyết tiến hóa, định luật bảo toàn và chuyển hóa năng lượng.', 
+                34: 'Đặc điểm của triết học Mác - Lênin là sự thống nhất của thế giới quan duy vật và phương pháp luận biện chứng.', 
+                35: 'Chức năng của triết học Mác- Lênin là cung cấp thế giới quan duy vật và phương pháp luận biện chứng.', 
+                36: 'Quan hệ giữa quy luật của triết học và quy luật của khoa học chuyên ngành thể hiện mối quan hệ của cặp phạm trù cái chung và cái riêng.', 
+                37: 'C.Mác và Ph.Ăngghen viết: “Giai cấp tư sản, trong quá trình thống trị giai cấp chưa đầy một thế kỷ, đã tạo ra những lực lượng sản xuất nhiều hơn và đồ sộ hơn lực lượng sản xuất của tất cả các thế hệ trước kia gộp lại”.', 
+                38: 'Giai đoạn (1841-1844) đánh dấu sự hình thành tư tưởng triết học với bước quá độ từ chủ nghĩa duy tâm và dân chủ cách mạng sang chủ nghĩa duy vật và chủ nghĩa cộng sản.', 
+                39: 'Giai đoạn (1844-1847) đề xuất những nguyên lý triết học duy vật biện chứng và duy vật lịch sử.', 
+                40: 'Giai đoạn (1848- 1895) bổ sung và phát triển toàn diện lý luận triết học.', 
+                41: 'Giai đoạn (1841 - 1844) đánh dấu sự hình thành tư tưởng triết học với bước quá độ từ chủ nghĩa duy tâm và dân chủ cách mạng sang chủ nghĩa duy vật và chủ nghĩa cộng sản.', 
+                42: 'Giai đoạn (1848 - 1895) đánh dấu sự bổ sung, phát triển toàn diện lý luận triết học Mác — Lênin.', 
+                43: 'Giai đoạn (1844 - 1847) đề xuất những nguyên lý triết học duy vật biện chứng và duy vật lịch sử.', 
+                44: 'Giai đoạn (1893- 1907) V.I.Lênin bảo vệ và phát triển triết học Mác nhằm thành lập đảng Mác — xít ở Nga và chuẩn bị cho cuộc cách mạng dân chủ tư sản lần thứ nhất.', 
+                45: 'Giai đoạn (1907- 1917) V.I.Lênin phát triển toàn diện triết học Mác và lãnh đạo phong trào công nhân Nga, chuẩn bị cho cách mạng xã hội chủ nghĩa.', 
+                46: 'Giai đoạn (1917- 1924) V.I.Lênin tổng kết kinh nghiệm thực tiễn cách mạng, bổ sung, hoàn thiện triết học Mác, gắn liền với nghiên cứu các vấn đề xây dựng chủ nghĩa xã hội.', 
+                47: 'Giai đoạn (1893- 1907) V.I.Lênin bảo vệ và phát triển triết học Mác-Lênin nhằm thành lập đảng Mác — xít ở Nga và chuẩn bị cho cuộc cách mạng dân chủ tư sản lần thứ nhất.', 
+                50: 'Quan hệ giữa quy luật của triết học và quy luật của khoa học chuyên ngành thể hiện mối quan hệ của cặp phạm trù cái chung và cái riêng.' 
+            }; 
+            return explanations[questionNumber] || 'Đáp án đúng là: ' + correctAnswers[questionNumber].toUpperCase(); 
+        } 
+ 
+        function updateProgress(current) { 
+            const progress = ((current - 1) / totalQuestions) * 100; 
+            document.getElementById('progress').textContent = `${Math.round(progress)}%`; 
+            document.querySelector('.progress span:first-child').textContent = `Trang ${current}/${totalQuestions}`; 
+        } 
+ 
+        function showResult() { 
+            const scoreElement = document.getElementById('score'); 
+            const messageElement = document.getElementById('message'); 
+            const resultDiv = document.getElementById('result'); 
+ 
+            scoreElement.textContent = score; 
+            const percentage = (score / totalQuestions) * 100; 
+ 
+            if (percentage >= 80) { 
+                messageElement.innerHTML = '<p>🎉 Xuất sắc! Bạn đã hiểu rất rõ về triết học Mác - Lênin.</p>'; 
+            } else if (percentage >= 60) { 
+                messageElement.innerHTML = '<p>✅ Tốt! Bạn có kiến thức vững chắc về chủ đề này.</p>'; 
+            } else { 
+                messageElement.innerHTML = '<p>📝 Cần ôn tập thêm về một số khía cạnh của triết học Mác - Lênin.</p>'; 
+            } 
+ 
+            resultDiv.style.display = 'block'; 
+        } 
+ 
+        function restartQuiz() { 
+            currentQuestion = 1; 
+            score = 0; 
+            document.querySelectorAll('input[name^="q"]').forEach(input => { 
+                input.checked = false; 
+                input.closest('label').classList.remove('selected', 'correct', 'incorrect'); 
+            }); 
+            document.querySelectorAll('.question').forEach(question => { 
+                question.style.display = 'none'; 
+            }); 
+            document.getElementById('question-1').style.display = 'block'; 
+            document.getElementById('result').style.display = 'none'; 
+            updateProgress(1); 
+        } 
+ 
+        // Initialize 
+        document.addEventListener('DOMContentLoaded', () => { 
+            document.getElementById('question-1').style.display = 'block'; 
+            updateProgress(1); 
+        }); 
+    </script> 
+</body> 
+</html>
